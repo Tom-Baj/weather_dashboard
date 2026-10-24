@@ -5,6 +5,7 @@ import "./scss/main.scss";
 
 // Importation des fonctions
 import { searchPlaces } from "./api/geocoding";
+import { showPlaces } from "./ui/render";
 
 // Intercepter le formulaire
 const form = document.querySelector(".search__form");
@@ -24,5 +25,5 @@ form.addEventListener("submit", async (event) => {
 
   const inputValue = getInputValue();
   const places = await searchPlaces(inputValue);
-  console.log(places);
+  showPlaces(places);
 });
