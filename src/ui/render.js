@@ -1,13 +1,21 @@
-// Rendu des différents états de l'interface.
-const choosing = document.querySelector("state--choosing");
+const newLocation = {};
 
 export function showPlaces(places) {
-  const resultList = document.getElementById("search-results__list");
+  const resultList = document.querySelector(".state--choosing");
   resultList.innerHTML = "";
+
+  const createResults = document.createElement("div");
+  resultList.appendChild(createResults);
+  createResults.classList.add("search-results");
+
+  const createUl = document.createElement("ul");
+  createResults.appendChild(createUl);
+  createUl.id = "search-results__list";
+  createUl.classList.add("search-results__list");
 
   for (let i = 0; i < places.length; i++) {
     const createLi = document.createElement("li");
-    resultList.appendChild(createLi);
+    createUl.appendChild(createLi);
 
     const createButton = document.createElement("button");
 
@@ -27,21 +35,23 @@ export function showPlaces(places) {
   selectPlace();
 }
 
-function selectPlace() {
-  const allPlaces = document.querySelectorAll(".search-results__option");
-
-  allPlaces.forEach((place) => {
-    console.log("allPlaces = ", allPlaces);
-    console.log("place = ", place);
+export function selectPlace() {
+  document.querySelectorAll(".search-results__option").forEach((place) =>
     place.addEventListener("click", (e) => {
-      const placeSelect = e.target;
-      console.log(placeSelect);
-    });
-    for (let i = 0; i ≤ allPlaces.length; i++) {
-      if (placeSelect !== allPlaces[i]) {
-        i++;
-      }
-    
-    }
-  });
+      newLocation.latitude = place.dataset.latitude;
+      newLocation.longitude = place.dataset.longitude;
+    })
+  );
+}
+
+export function showEmpty() {
+  const empty = document.querySelector(".state--empty");
+  const input = document.querySelector(".dashboard__toolbar");
+  empty.hidden = false;
+  input.hidden = true;
+}
+
+export function showError() {
+  const error = document.querySelector(".state--error");
+  error.hidden = false;
 }

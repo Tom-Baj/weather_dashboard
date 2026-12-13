@@ -10,7 +10,7 @@
   <body>
     <div id="app" data-state="choosing">
       <section class="dashboard">
-        <div class="dashboard__toolbar">
+        <div class="dashboard__toolbar state--input">
           <!-- Identité visuelle -->
           <div class="logo">
             <div class="logo__icon">
@@ -45,25 +45,7 @@
             </div>
 
             <!-- Choosing state (dropdown ancré sous la search bar) -->
-            <section class="state state--choosing">
-              <div class="search-results">
-                <ul id="search-results__list" class="search-results__list">
-                  <!--                   <li>
-                    <button class="search-results__option city-name" type="button">
-                      Paris — Île-de-France, France
-                    </button>
-                  </li>
-
-                  <li>
-                    <button class="search-results__option city-name" type="button">Paris — Texas, États-Unis</button>
-                  </li>
-
-                  <li>
-                    <button class="search-results__option city-name" type="button">Paris — Ontario, Canada</button>
-                  </li> -->
-                </ul>
-              </div>
-            </section>
+            <section class="state state--choosing"></section>
 
             <!-- Searching state (dropdown ancré sous la search bar) -->
             <section class="state state--searching" hidden>

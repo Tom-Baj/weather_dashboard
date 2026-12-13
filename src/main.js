@@ -5,13 +5,10 @@ import "./scss/main.scss";
 
 // Importation des fonctions
 import { searchPlaces } from "./api/geocoding";
-import { showPlaces } from "./ui/render";
+import { showPlaces, showEmpty, showError, selectPlace } from "./ui/render";
 
 // Intercepter le formulaire
 const form = document.querySelector(".search__form");
-
-// Intercepter les boutons des villes
-const placesButtons = document.querySelectorAll(".city-name");
 
 // Fonction pour récupérer la valeur de l'input
 export function getInputValue() {
@@ -23,7 +20,15 @@ export function getInputValue() {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const inputValue = getInputValue();
-  const places = await searchPlaces(inputValue);
-  showPlaces(places);
+  try {
+    const places = await searchPlaces(getInputValue());
+    if (places) {
+      console.log("places = ", places);
+    }
+    showPlaces(places);
+    selectPlace();
+  } catch (error) {
+    console.error(error);
+    showEmpty();
+  }
 });
