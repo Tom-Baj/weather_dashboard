@@ -2,7 +2,7 @@
 @use "mixins" as *;
 
 // ============================================================================
-// States container layout
+// Conteneur des états
 // ============================================================================
 .states {
   @include flex-center-column;
@@ -11,7 +11,7 @@
 }
 
 // ============================================================================
-// Generic state item styles
+// Styles génériques des états
 // ============================================================================
 .state {
   width: 100%;
@@ -31,12 +31,14 @@
   margin-top: 2rem;
 }
 
-// Search results / helper states
+// ============================================================================
+// Résultats de recherche
+// ============================================================================
 .search-results {
   width: 100%;
   @include glass;
 
-  // Search results variants: searching and choosing list panels
+  // Variantes des panneaux de recherche
   &--searching,
   &--choosing {
     width: 100%;
@@ -46,7 +48,7 @@
     @include glass;
   }
 
-  // Search helper message state
+  // Message d'aide pendant la recherche
   &--search {
     @include flex-center;
     gap: 0.75rem;
@@ -254,7 +256,9 @@
   }
 }
 
-// Empty state styles
+// ============================================================================
+// État vide
+// ============================================================================
 .empty-state {
   @include flex-center-column;
   gap: 0.65rem;
@@ -303,7 +307,9 @@
   }
 }
 
-// Error state styles
+// ============================================================================
+// État d'erreur
+// ============================================================================
 .error-state {
   @include flex-center-column;
   gap: 0.75rem;

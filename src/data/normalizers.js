@@ -1,4 +1,6 @@
-// Normalisation des réponses brutes des API.
+// ============================================================================
+// Normalisation des données
+// ============================================================================
 export function normalizePlaces(places) {
   return places.map((place) => ({
     id: place.id,

@@ -1,3 +1,6 @@
+// ============================================================================
+// Recherche géographique
+// ============================================================================
 import { normalizePlaces } from "../data/normalizers";
 
 export async function searchPlaces(query) {

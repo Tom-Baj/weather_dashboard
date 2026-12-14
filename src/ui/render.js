@@ -1,3 +1,6 @@
+// ============================================================================
+// Affichage des résultats
+// ============================================================================
 const newLocation = {};
 
 export function showPlaces(places) {
@@ -32,18 +35,27 @@ export function showPlaces(places) {
     createButton.dataset.latitude = places[i].latitude;
     createButton.dataset.longitude = places[i].longitude;
   }
-  selectPlace();
+  /*   selectPlace();
+   */
 }
 
+// ============================================================================
+// Sélection d'une ville
+// ============================================================================
 export function selectPlace() {
   document.querySelectorAll(".search-results__option").forEach((place) =>
     place.addEventListener("click", (e) => {
+      let idPlace = place.id;
+      console.log(idPlace);
       newLocation.latitude = place.dataset.latitude;
       newLocation.longitude = place.dataset.longitude;
     })
   );
 }
 
+// ============================================================================
+// États de l'application
+// ============================================================================
 export function showEmpty() {
   const empty = document.querySelector(".state--empty");
   const input = document.querySelector(".dashboard__toolbar");

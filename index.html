@@ -11,7 +11,9 @@
     <div id="app" data-state="choosing">
       <section class="dashboard">
         <div class="dashboard__toolbar state--input">
+          <!-- ================================================================= -->
           <!-- Identité visuelle -->
+          <!-- ================================================================= -->
           <div class="logo">
             <div class="logo__icon">
               <img src="assets/icons/weather_icon.webp" alt="weather icon" />
@@ -44,10 +46,14 @@
               </form>
             </div>
 
-            <!-- Choosing state (dropdown ancré sous la search bar) -->
+            <!-- =============================================================== -->
+            <!-- Sélection des résultats -->
+            <!-- =============================================================== -->
             <section class="state state--choosing"></section>
 
-            <!-- Searching state (dropdown ancré sous la search bar) -->
+            <!-- =============================================================== -->
+            <!-- Recherche en cours -->
+            <!-- =============================================================== -->
             <section class="state state--searching" hidden>
               <div class="search-results search-results--search">
                 <div class="search-results__spinner"></div>
@@ -62,9 +68,13 @@
           </div>
         </div>
 
+        <!-- =================================================================== -->
         <!-- États principaux de l'interface -->
+        <!-- =================================================================== -->
         <div class="states">
-          <!-- Idle state -->
+          <!-- --------------------------------------------------------------- -->
+          <!-- État initial -->
+          <!-- --------------------------------------------------------------- -->
           <section class="state state--idle" hidden>
             <div class="dashboard">
               <h1 class="dashboard__title">Le temps commence ici.</h1>
@@ -77,7 +87,9 @@
             <div class="dashboard__illustration"></div>
           </section>
 
-          <!-- Loading state -->
+          <!-- --------------------------------------------------------------- -->
+          <!-- Chargement -->
+          <!-- --------------------------------------------------------------- -->
           <section class="state state--loading" hidden>
             <div class="search-results search-results--loading">
               <div class="search-results__spinner">
@@ -108,7 +120,9 @@
             </div>
           </section>
 
-          <!-- Success state -->
+          <!-- --------------------------------------------------------------- -->
+          <!-- Succès -->
+          <!-- --------------------------------------------------------------- -->
           <section class="state state--success" hidden>
             <div class="success-state">
               <h1 class="success-state__city" aria-label="Nom de la ville">Paris</h1>
@@ -208,7 +222,9 @@
             </div>
           </section>
 
-          <!-- Error state -->
+          <!-- --------------------------------------------------------------- -->
+          <!-- Erreur -->
+          <!-- --------------------------------------------------------------- -->
           <section class="state state--error" hidden>
             <div class="error-state">
               <div class="error-state__illustration" aria-hidden="true">
@@ -230,7 +246,9 @@
             </div>
           </section>
 
-          <!-- Empty state -->
+          <!-- --------------------------------------------------------------- -->
+          <!-- Aucun résultat -->
+          <!-- --------------------------------------------------------------- -->
           <section class="state state--empty" hidden>
             <div class="empty-state">
               <div class="empty-state__illustration" aria-hidden="true">

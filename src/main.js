@@ -1,23 +1,27 @@
-// Point d'entrée de l'application : orchestre les événements utilisateur.
+// ============================================================================
+// Point d'entrée de l'application
+// ============================================================================
 
-// Importation des styles
+// ============================================================================
+// Imports
+// ============================================================================
 import "./scss/main.scss";
 
-// Importation des fonctions
 import { searchPlaces } from "./api/geocoding";
 import { showPlaces, showEmpty, showError, selectPlace } from "./ui/render";
 
-// Intercepter le formulaire
-const form = document.querySelector(".search__form");
-
-// Fonction pour récupérer la valeur de l'input
-export function getInputValue() {
+// ============================================================================
+// Recherche
+// ============================================================================
+function getInputValue() {
   const searchInput = document.getElementById("search-input");
   return searchInput.value;
 }
 
-// Écouter le formulaire
-form.addEventListener("submit", async (event) => {
+// ============================================================================
+// Gestion des événements
+// ============================================================================
+document.querySelector(".search__form").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   try {
