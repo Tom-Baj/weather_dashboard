@@ -1,8 +1,6 @@
 // ============================================================================
 // Affichage des résultats
 // ============================================================================
-const newLocation = {};
-
 export function showPlaces(places) {
   const resultList = document.querySelector(".state--choosing");
   resultList.innerHTML = "";
@@ -35,22 +33,6 @@ export function showPlaces(places) {
     createButton.dataset.latitude = places[i].latitude;
     createButton.dataset.longitude = places[i].longitude;
   }
-  /*   selectPlace();
-   */
-}
-
-// ============================================================================
-// Sélection d'une ville
-// ============================================================================
-export function selectPlace() {
-  document.querySelectorAll(".search-results__option").forEach((place) =>
-    place.addEventListener("click", (e) => {
-      let idPlace = place.id;
-      console.log(idPlace);
-      newLocation.latitude = place.dataset.latitude;
-      newLocation.longitude = place.dataset.longitude;
-    })
-  );
 }
 
 // ============================================================================
